@@ -34,6 +34,14 @@ User-visible changes usually require checking the tests in `../rezerwo-e2e`.
 
 Do not look up or start the Docker LSP at the beginning of a task. Wait until the participant asks for LSP. Then follow that command, or the Docker instructions in `../../AGENTS.md`. Do not copy those instructions here.
 
+## OpenWiki
+
+OpenWiki is the MCP server with the workshop wiki (`workshop`). It runs from the root `compose.yml` at `http://127.0.0.1:8787/mcp`. Register it only when the participant asks: `claude mcp add --transport http openwiki http://127.0.0.1:8787/mcp`. A new MCP server may need a new session before its tools appear.
+
+Tools: `openwiki_search` (query the wiki) and `openwiki_read` (read a page or section, for example `openwiki/week-policy.md`, section `finance-week`).
+
+Use OpenWiki as the only source of business policies that tickets and plans leave open, such as the finance week. Cite the page and section in the plan. Do not take policies from Git history, from `.docker` service data, or from a local wiki snapshot.
+
 ## Week policy
 
-Do not answer the open question in `.plans/REZ-101.md` from Git history, from `.docker` service data, or from a local wiki snapshot. The policy source is only the OpenWiki MCP connection, after the participant asks to add it.
+The finance week rule is in OpenWiki: page `openwiki/week-policy.md`, section `finance-week`. It is recorded in `.plans/REZ-101.md`. Check the wiki again if the rule matters for new work.
